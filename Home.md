@@ -17,7 +17,7 @@ Des Weiteren: in der PDFGeneration → PD_Jpeg den 3. Parameter auf 1.0f setzen
 
 ## QuestionDataService
 
-Der QuestionDataService verwaltet die Daten der Anwendung. Es handelt sich hierbei um einen Service, daher ist er von jeder Komponente zu erreichen. Er speichert die deviceId, das JSON mit dem Fragen, welche vom Backend erhalten wurden, eine Liste der Antworten zu den Text-Fragen, eine Liste zu den Antworten der Single-Choice-Fragen, das VoteToken für das Backend und die Adresse des Backends, den Studiengang und eine Liste von Bilder für die Textfragen.
+Der QuestionDataService verwaltet die Daten der Anwendung und enthält Methode für die Erstellung einer Anfrage an das Backend. Es handelt sich hierbei um einen Service, daher ist er von jeder Komponente zu erreichen. Er speichert die deviceId, das JSON mit dem Fragen, welche vom Backend erhalten wurden, eine Liste der Antworten zu den Text-Fragen, eine Liste zu den Antworten der Single-Choice-Fragen, das VoteToken für das Backend und die Adresse des Backends, den Studiengang und eine Liste von Bilder für die Textfragen.
 
 In dem QuestionDataService gibt es eine Methode zur Abfrage der Fragen für die Evaluation vom Server, sowie eine Methode zum Senden der Antworten an den Server. Bei der Anfrage der Fragen wird eine POST-Anfrage generiert. Bei dem Senden der Antworten wird ein MultiPart-Anfrage benötigt. Um diesen effizient umzusetzen, wurde das [angular2-multipartFrom plugin](https://github.com/wangzilong/angular2-multipartForm) verwendet.
 
