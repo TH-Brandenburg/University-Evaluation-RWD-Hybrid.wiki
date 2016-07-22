@@ -15,6 +15,8 @@ diese beiden Änderungen mussten ebenfalls im EvaluationService vorgenommen werd
 
 Des Weiteren: in der PDFGeneration → PD_Jpeg den 3. Parameter auf 1.0f setzen
 
+Der QR-Scanner basiert im Gegensatz zur restlichen Anwendung auf Angular v1. Aus diesem Grund kann diese Komponente nicht direkt die ausgelesenen Daten aus dem QR-Code in einen Serice schreiben. Zur Übermittlung der Daten des QR-Codes wurde daher der LocalStorage verwendet.
+
 ## QuestionDataService
 
 Der QuestionDataService verwaltet die Daten der Anwendung und enthält Methode für die Erstellung einer Anfrage an das Backend. Es handelt sich hierbei um einen Service, daher ist er von jeder Komponente zu erreichen. Er speichert die deviceId, das JSON mit dem Fragen, welche vom Backend erhalten wurden, eine Liste der Antworten zu den Text-Fragen, eine Liste zu den Antworten der Single-Choice-Fragen, das VoteToken für das Backend und die Adresse des Backends, den Studiengang und eine Liste von Bilder für die Textfragen.
