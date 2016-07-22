@@ -15,7 +15,7 @@ diese beiden Änderungen mussten ebenfalls im EvaluationService vorgenommen werd
 
 Des Weiteren: in der PDFGeneration → PD_Jpeg den 3. Parameter auf 1.0f setzen
 
-Der QR-Scanner basiert im Gegensatz zur restlichen Anwendung auf Angular v1. Aus diesem Grund kann diese Komponente nicht direkt die ausgelesenen Daten aus dem QR-Code in einen Serice schreiben. Zur Übermittlung der Daten des QR-Codes wurde daher der LocalStorage verwendet.
+Der QR-Scanner basiert im Gegensatz zur restlichen Anwendung auf Angular v1. Aus diesem Grund kann diese Komponente nicht direkt die ausgelesenen Daten aus dem QR-Code in einen Service schreiben. Zur Übermittlung der Daten des QR-Codes wurde daher der LocalStorage verwendet.
 
 ## QuestionDataService
 
