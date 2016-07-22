@@ -1,4 +1,4 @@
-# Welcome to the University-Evaluation-RWD-Hybrid wiki!
+# Willkommen zum University-Evaluation-RWD-Hybrid Wiki!
 
 ## QR-Scanner
 
