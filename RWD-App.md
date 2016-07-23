@@ -1,1 +1,32 @@
-RWD-App
+## QR-Scanner
+
+Für den QR-Scanner wurde eine bereits bestehende javascript-Biblithek verwendet, welche in Github unter folgendem Link zu finden ist: https://github.com/LazarSoft/jsqrcode .
+Diese Bibliothek verwendet den Reed-Solomon-Decoder um die QR-Codes zu dekodieren. 
+Da dieser Decoder nur QR-Codes bis Version 6 verarbeiten kann und die generierten QR-Codes   der Evaluation nicht dieser Version entspricht, mussten einige Anpassungen im Backend vorgenommen werden. Die Version der Codes wurde demnach auf eine geringere Version reduziert:
+   
+Dazu wurden folgende Änderungen getätigt: 
+im PraticipantService :
+GenerateQRC : das ErrorCorrectionLevel musste auf L gesetzt werden, 
+die QRCGenerationSize auf SMALL
+
+diese beiden Änderungen mussten ebenfalls im EvaluationService vorgenommen werden
+
+Des Weiteren: in der PDFGeneration → PD_Jpeg den 3. Parameter auf 1.0f setzen
+
+Der QR-Scanner basiert im Gegensatz zur restlichen Anwendung auf Angular v1. Aus diesem Grund kann diese Komponente nicht direkt die ausgelesenen Daten aus dem QR-Code in einen Service schreiben. Zur Übermittlung der Daten des QR-Codes wurde daher der LocalStorage verwendet.
+
+## QuestionDataService
+
+Der QuestionDataService verwaltet die Daten der Anwendung und enthält Methode für die Erstellung einer Anfrage an das Backend. Es handelt sich hierbei um einen Service, daher ist er von jeder Komponente zu erreichen. Er speichert die deviceId, das JSON mit dem Fragen, welche vom Backend erhalten wurden, eine Liste der Antworten zu den Text-Fragen, eine Liste zu den Antworten der Single-Choice-Fragen, das VoteToken für das Backend und die Adresse des Backends, den Studiengang und eine Liste von Bilder für die Textfragen.
+
+In dem QuestionDataService gibt es eine Methode zur Abfrage der Fragen für die Evaluation vom Server, sowie eine Methode zum Senden der Antworten an den Server. Bei der Anfrage der Fragen wird eine POST-Anfrage generiert. Bei dem Senden der Antworten wird ein MultiPart-Anfrage benötigt. Um diesen effizient umzusetzen, wurde das [angular2-multipartFrom Projekt](https://github.com/wangzilong/angular2-multipartForm) verwendet. Vor dem Hinzufügen von Bilder zu einer Anfrage werden vorhandene Bilder in ein Archiv verpackt. Dazu wurde die JS-Bibliothek [JSZip](https://stuk.github.io/jszip/) verwendet.
+
+Der Service enthält jeweils eine Methode, um eine Antwort für die Text-Frage und eine Antwort für eine Single-Choice-Frage hinzuzufügen. Es wird hierbei zunächst überprüft, ob es für die Fragen bereits eine Antwort gibt. Ist dies der Fall wird die Antwort überschrieben. Im anderen Fall wird die Antwort hinzugefügt.
+
+Es gibt außerdem eine Methode für das Hinzufügen von einem Bild zu einer List. Neben der Liste wird eine weitere Liste geführt, welche dem Bild einer Frage zuordnet. Dadurch ist es möglich das Bild für eine bestimmte Frage abzufragen und das Bild einer bestimmten Frage zu löschen. Beim Hinzufügen des Bildes wird nicht überprüft, ob es für die Frage bereits ein Bild wird. Dadurch wäre es möglich mehrere Bilder für eine Frage hinzuzufügen. Bisher ist die Maximalanzahl an Bildern für eine Text-Frage eins, deswegen wird in der Komponente für die Text-Fragen vor dem Einfügen eines Bildes geprüft, ob bereits ein Bild vorhanden ist und gegebenenfalls ersetzt.
+
+Der Studiengang kann ebenfalls durch eine Methode gesetzt werden.
+
+Der Service generiert einmalig eine deviceId. Hierzu wird eine UUID generiert.
+
+Die Adresse des Backends, sowie das VoteToken werden aus dem JSON gelesen, welches durch den QR-Scanner zur Verfügung gestellt wird.
