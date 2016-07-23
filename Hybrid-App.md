@@ -8,3 +8,6 @@ Um diesen Vorgang erfolgreich durchzuführen müssen folgende Punkte vorbereitet
 * Setzen der Barcode-Informationen durch **setBarcodeData(barcodeJsonString)**
 * Setzen des **getQuestionFailedCallback** zur Fehlerbehandlung
 * Setzen des **getQuestionSucceedCallback** (Ausführung bei Erfolg)
+
+###Daten/Antworten senden
+Die Methode **sendAnswers()** führt einen POST-Request durch, der die Antworten des Users sendet.
