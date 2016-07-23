@@ -4,7 +4,7 @@ Die QuestionDataService Klasse befindet sich in der global.ts, enthält statisch
 
 ###Daten/Fragen holen
 Die Methode **getQuestion()** führt einen POST-Request durch, der die Fragen eines Fragebogens abruft.
-Um diesen Vorgang erfolgreich durchzuführen müssen folgende Bedingungen erfüllt sein:
+Um diesen Vorgang erfolgreich durchzuführen müssen folgende Punkte vorbereitet werden:
 * Setzen der Barcode-Informationen durch **setBarcodeData(barcodeJsonString)**
 * Setzen des **getQuestionFailedCallback** zur Fehlerbehandlung
 * Setzen des **getQuestionSucceedCallback** (Ausführung bei Erfolg)
