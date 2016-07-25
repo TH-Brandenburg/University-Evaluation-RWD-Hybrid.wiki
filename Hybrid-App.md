@@ -20,6 +20,17 @@ Um diesen Vorgang erfolgreich durchzuführen müssen folgende Punkte vorbereitet
 
 Jede View setzt sich aus zwei Grundelementen zusammen. Eine Repräsentationsansicht, welche mit html und css beschrieben wird und eine Modell-/Kontroller-Schicht, welche in Typescript geschrieben ist. Im Wiki wird nur auf die letzere Schicht eingegangen.
 
+## Navigation
+
+### Seitenwechsel
+Aufgrund Probleme, mit dem Injektieren von Klassen, muss jede View die Funktion **goTo(type: String,counter:Number)** besitzen. Diese Funktion steuert den internen NavController und übergibt die Zuordnung für die Auswahl der Fragen. Mit der Funktion **navParams.get('pagecounter')** können diese Parameter abgefangen werden.
+
+## Markierung
+Aufgrund der dynamischen Generation der Navigation ist es notwendig eine Funkton zu schreiben, welche die aktive Seite hervorhebt. 
+
+### CSS Klassen festlegen
+Die Methode **getClass()** überprüft die aktuelle Stellung im Fragen-Array mit der Position der markierten Frage. Als Resultat liefert sie Klassennamen, welche im CSS Dekodiert sind.  
+
 ## HomePage
 Die HomePage Klasse befindet sich in der home.ts, sie enthält die Schnittstellen-Implementation für die Barcode-Funktion und gibt diese an die Klasse QuestionDataService weiter.
 
@@ -44,5 +55,11 @@ Die Methode **deletepic()** löscht das aktuelle Bild aus den Array QuestionData
 
 ### Text speichern
 Die Methode **saveText()** greift direkt auf die Tastaturschnittstelle des mobilen Endgerätes zu, dabei wird der Text in den Array QuestionDataService.textAnswers gespeichert. Diese Funktion wird immer beim Verlassen der View ausgeführt.
+
+## CommitViewPage
+Die CommitViewPage Klasse befindet sich in der send-view.ts und Implementiert die Schnittstelle für das Senden der gesammelten Daten.
+
+### Text senden
+Die Methode sendResult greift auf die Funktion **QuestionDataService.sendAnswers(), um die Antwort-Daten zum REST-Server zu senden.
 
 
