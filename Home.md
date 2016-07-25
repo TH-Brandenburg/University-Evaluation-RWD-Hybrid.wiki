@@ -8,8 +8,6 @@ Die RWD-App befindet sich im Branch **RWD-App**.
 
 Die Hybrid-App befindet sich im Branch **Hybrid**.
 
-
-
-
-
 * [REST Api v1 Beispieldaten](https://github.com/TH-Brandenburg/University-Evaluation-RWD-Hybrid/wiki/REST-Api-v1-Beispieldaten)
+
+Beispieldaten zu den HTTP Requests der Api v1
