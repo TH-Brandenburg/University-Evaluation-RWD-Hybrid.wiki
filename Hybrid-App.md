@@ -18,10 +18,21 @@ Um diesen Vorgang erfolgreich durchzuführen müssen folgende Punkte vorbereitet
 
 ## Allgemein
 
-Jede View setzt sich aus zwei Grundelementen zusammen. Eine Repräsentationsansicht, welche mit html und css beschrieben wird und eine Modell-/Kontroller-Schicht, welche in Typescript geschrieben ist. Im Wiki wird nur auf die letzere Schicht eingegangen.    
+Jede View setzt sich aus zwei Grundelementen zusammen. Eine Repräsentationsansicht, welche mit html und css beschrieben wird und eine Modell-/Kontroller-Schicht, welche in Typescript geschrieben ist. Im Wiki wird nur auf die letzere Schicht eingegangen.
+
+## HomePage
+Die HomePage Klasse befindet sich in der home.ts, sie enthält die Schnittstellen-Implementation für die Barcode-Funktion und gibt diese an die Klasse QuestionDataService weiter.
+
+### Barcode einscannen
+Die Methode **scan()** greift direkt auf die Kameraschnittstelle des mobilen Endgerätes zu, dabei wird der QR-Code als String interpretiert und mit **QuestionDataService.setBarcodeData(barcodeData.text)** an die Klasse QuestionDataService übergeben. Die Funktion verwendent folgende Callback-Funktionen:
+ * QuestionDataService.getQuestionFailedCallback  (Fehler bei der Serververbindung oder beim Token)
+ * QuestionDataService.getQuestionSucceedCallback (Benachrichtigung und Übergabe des Surveys bei Erfolg)
+
+### automatische Schleife
+Die Methode **onPageLoaded()** sorgt dafür, dass die Methode **scan()**, beim Erfolgreichen Ladens der Seite, ausgelöst wird.
 
 ## CommitViewPage
-Die CommitViewPageKlasse befindet sich in der comment-view.ts, sie enthält die Schnittstellen-Implementation für Kamera- und Text-Eingabefunktionen und gibt diese an die Klasse QuestionDataService weiter.
+Die CommitViewPage Klasse befindet sich in der comment-view.ts, sie enthält die Schnittstellen-Implementation für Kamera- und Text-Eingabefunktionen und gibt diese an die Klasse QuestionDataService weiter.
 
 ### Foto aufnehmen
 Die Methode **takepic()** greift direkt auf die Kameraschnittstelle des mobilen Endgerätes zu, dabei wird das Bild in einen base64 String konvertiert und in den Array QuestionDataService.answerFiles zwischengespeichert. 
