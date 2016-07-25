@@ -6,8 +6,8 @@ Für die unterschiedlichen Zielsystemteme müssen die Hersteller SDKs bezogen un
 folgende Befehle sind in der Console des jeweiligen Betriebssystems einzugeben:
  * **git clone https://github.com/TH-Brandenburg/University-Evaluation-RWD-Hybrid -b Hybrid**
  * **cd University-Evaluation-RWD-Hybrid**
- * ** ionic platform add ios ** (falls IOS Zielsystem )
- * ** ionic platform add android** (falls Android Zielsystem )
+ * **ionic platform add ios** (falls IOS Zielsystem )
+ * **ionic platform add android** (falls Android Zielsystem )
  * **ionic plugin add phonegap-plugin-barcodescanner**
  * **ionic plugin add cordova-plugin-camera**
  * **ionic resources**
