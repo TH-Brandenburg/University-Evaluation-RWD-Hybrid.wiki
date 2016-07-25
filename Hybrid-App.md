@@ -11,3 +11,5 @@ Um diesen Vorgang erfolgreich durchzuführen müssen folgende Punkte vorbereitet
 
 ###Daten/Antworten senden
 Die Methode **sendAnswers()** führt einen POST-Request durch, der die Antworten des Users sendet.
+Um diesen Vorgang erfolgreich durchzuführen müssen folgende Punkte vorbereitet werden:
+* Setzen der Antworten mit **addTextAnswer()** & **addMultipleChoiceAnswer()**
