@@ -1,3 +1,27 @@
+# Installation
+
+Die Installation setzt das vorhandensein von git, jnode und ionics vorraus.
+Für die unterschiedlichen Zielsystemteme müssen die Hersteller SDKs bezogen und eingerichtet werden.
+
+folgende Befehle sind in der Console des jeweiligen Betriebssystems einzugeben:
+ * **git clone https://github.com/TH-Brandenburg/University-Evaluation-RWD-Hybrid -b Hybrid**
+ * **cd University-Evaluation-RWD-Hybrid**
+ * ** ionic platform add ios ** (falls IOS Zielsystem )
+ * ** ionic platform add android** (falls Android Zielsystem )
+ * **ionic plugin add phonegap-plugin-barcodescanner**
+ * **ionic plugin add cordova-plugin-camera**
+ * **ionic resources**
+
+folgender Befehl erstellt die plattformspezifischen Pakete
+ * **ionic build ios** oder **ionic build android*
+
+lokales Hosten der App als Webapp zu Debugzwecken, kann mit folgendem Befehl erreicht werden:
+
+ * **ionic serve** 
+
+
+# Schnittstelle
+
 ## QuestionDataService
 
 Die QuestionDataService Klasse befindet sich in der global.ts, enthält statische Variablen und steht allen Komponenten zur Verfügung die Zugriff auf Fragen, Antworten und Funktionalitäten zum Abrufen/Senden dieser benötigen. Der Datenaustausch wird über die REST-Schnittstelle des Backend's durchgeführt.
