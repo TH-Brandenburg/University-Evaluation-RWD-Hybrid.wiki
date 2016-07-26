@@ -30,3 +30,15 @@ Der Studiengang kann ebenfalls durch eine Methode gesetzt werden.
 Der Service generiert einmalig eine deviceId. Hierzu wird eine UUID generiert.
 
 Die Adresse des Backends, sowie das VoteToken werden aus dem JSON gelesen, welches durch den QR-Scanner zur Verfügung gestellt wird.
+
+##Views
+
+Für jeden Grundlegende Funktion bzw. Fragetyp wird eine Komponente erstellt, womit sich 6 Komponenten ergeben:
+* Start-Screen (start)
+* Auswahl des Studiengangs (Choose-Course)
+* Multiple Choice Fragen (multiple-choice-question)
+* Navigation (navigation)
+* Sender (sender)
+* Text-Fragen (text-question)
+
+Jede Komponente folgt dabei dem Component-View-Schema, das von Angular 2 empfohlen wird. Die View wird als HTML-Template in eine eigene Datei verlegt und in der Komponente angegeben.
