@@ -57,6 +57,8 @@ Jedes Modul folgt dabei dem [Component-Template-Schema](https://angular.io/docs/
 * `moduleID`: ID der Komponente. Wird lediglich benötigt um das Laden der Templatedatei aus dem Root-Ordner des Moduls zu gewährleisten.
 * `templateURL`: Name der Templatedatei. Alternativ kann in `template` direkt das HTML-Dokument eingetragen werden.
 
+Die Komponentenklasse enthält alle Funktionen inkl. der importierten Lifecycle Hooks (mehr dazu in ngOnInit())
+
 ###Start-Screen
 
 Der Start-Screen dient lediglich der Darstellung des Templates. Im Template wird ein Button mit der Funktion `startApp()` verknüpft, der die Weiterleitung zum QR-Scanner anstößt.
