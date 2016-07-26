@@ -72,3 +72,15 @@ Innerhalb des Templates werden mithilfe einer `ngFor`-Schleife [variabel die gew
 Innerhalb des Templates wird mihilfe des Aufrufes von `checkIfChosen` geprüft ob bereits eine gewählte Klasse vorhanden ist und gleicht diese mit dem Wert ab, der an das Element gebunden ist. Gleichen sich diese, erhält das Element die Klasse `course-true` und wird bei erneutem Besuchen des Views eingefärbt.
 
 Jeder Button wird an die Funktion `onClick` gebunden, der den gebundenen Wert dem Antwortarray hinzufügt und je nach Wert `textQuestionsFirst` der Backend-Antwort entweder zu den Text- oder MC-Fragen weiterleitet.
+
+### Multiple-Choice-Fragen
+
+Es wird nur eine Komponente für alle MC-Fragen erstellt. Die Darstellung hängt von der angegebenen ID der Route ab. `ngOnInit()` wird nur einmal bei Start der ersten Frage aufgerufen (sofern nicht zwischendurch eine andere Komponente geladen wird).
+
+Bei Initialisierung der Komponente werden die Multiple-Choice-Fragen sowie die ID aus der Route geladen. Somit kann eine korrekte Zuordnung der aktuellen Frage anhand der ID erfolgen. Mittels `this.route.params.subscribe` wird die Aktivität der Route observiert, sodass Änderungen in der ID umgehend umgesetzt werden.
+
+Wie auch schon bei der Darstellung der Studiengänge wie die Frage sowie die möglichen Antworten dynamisch geladen. Genauso wird mithilfe von `checkIfAnswered` geprüft, ob diese Frage bereits beantwortet wurde und die gegebene Antwort markiert.
+
+Die Interaktionselemente werden mit `onClickAnswer` verknüpft, das den gebundenen Wert speichert und zum nächsten Element weiterleitet.
+
+
