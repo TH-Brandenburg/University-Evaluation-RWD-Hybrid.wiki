@@ -59,6 +59,11 @@ Jedes Modul folgt dabei dem [Component-Template-Schema](https://angular.io/docs/
 
 Die Komponentenklasse enthält alle Funktionen inkl. der importierten Lifecycle Hooks (mehr dazu in ngOnInit())
 
+### App
+
+App ist Root der Anwendung und wird immer geladen. Dort wird der QuestionDataService als Provider mittels `providers: [QuestionDataService]` in der Komponentenkonfiguration eingebunden.
+Das Template besteht nur aus `<router-outlet>` dem primären Ladebereich der App, in dem Tochterelemente dargestellt werden.
+
 ###Start-Screen
 
 Der Start-Screen dient lediglich der Darstellung des Templates. Im Template wird ein Button mit der Funktion `startApp()` verknüpft, der die Weiterleitung zum QR-Scanner anstößt.
@@ -73,6 +78,10 @@ Innerhalb des Templates wird mihilfe des Aufrufes von `checkIfChosen` geprüft o
 
 Jeder Button wird an die Funktion `onClick` gebunden, der den gebundenen Wert dem Antwortarray hinzufügt und je nach Wert `textQuestionsFirst` der Backend-Antwort entweder zu den Text- oder MC-Fragen weiterleitet.
 
+####`ngOnInit()`
+
+`ngOnInit()` ist eine Funktion zum Anknüpfen der Lifecycle-Hooks von Angular 2. Mehr Informationen und weitere Hooks sind [auf der Seite des Frameworks](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html) dokumentiert
+
 ### Multiple-Choice-Fragen
 
 Es wird nur eine Komponente für alle MC-Fragen erstellt. Die Darstellung hängt von der angegebenen ID der Route ab. `ngOnInit()` wird nur einmal bei Start der ersten Frage aufgerufen (sofern nicht zwischendurch eine andere Komponente geladen wird).
@@ -83,4 +92,21 @@ Wie auch schon bei der Darstellung der Studiengänge wie die Frage sowie die mö
 
 Die Interaktionselemente werden mit `onClickAnswer` verknüpft, das den gebundenen Wert speichert und zum nächsten Element weiterleitet.
 
+### Text-Fragen
 
+Bei Initialisierung des Moduls werden die Fragen, die gebenen Antworten sowie die gespeicherten Bilder geladen und angezeigt. `readImageFile` wird aktiviert sobald ein Bild hochgeladen wird und speichert das eingegebene Bild als File fürs Speichern und für de Darstellung. Die Badge des Bildes linkt zu `deleteImage`, welches die Werte auf den Nullzustand zurücksetzt. Bei Ruck auf 'Weiter' wird `onSubmit` aktiviert, welches die Werte der Textarea sowie die zwischengespeicherten Bilder für das Senden der Antwort vorbereitet und zur nächsten Frage weiterleitet. Vor dem Weiterleiten wird das Template resettet, da ansonsten eingegebene Text- und Bildwerte zwischen den Textfragen erhalten bleiben.
+
+### Senden
+
+In dem Modul wird lediglich geprüft, ob alle Fragen beantwortet wurden und die Sendefunktion des injezierten 'QuestionDataService' aufgerufen. Der Nutzer muss bestätigen, dass er trotzdem abschicken möchte, falls noch unbeantwortete Fragen vorhanden sind.
+Nach erfolgreichen Abschluss der Evaluation wird `onSuccess` aufgerufen und auf die Startseite zurückgeleitet. 
+
+### Navigation
+
+Das Modul nutzt den injezierten QuestionDataService um ein Template für die Navigation zu erstellen. Dabei wird die [Template Syntax](https://angular.io/docs/ts/latest/guide/template-syntax.html) von Angular 2 eingesetzt.
+
+Das Modul wird nicht wie die anderen Module dem Routing hinzugefügt, sondern über `directives: [NavigationComponent]` direkt in das Template eingebunden. Es kann dann über das Element `<navigation></navigation>` in dem Template aufgerufen werden.
+
+## Routing
+
+Ausgenommen von App und Navigation wird jedes Modul von Routing erfasst, um per URL erreichbar zu sein. Weitere Informationen zum Routing einer Applikation ist [in der Dokumentation des Frameworks](https://angular.io/docs/ts/latest/guide/router.html) einsehbar.
