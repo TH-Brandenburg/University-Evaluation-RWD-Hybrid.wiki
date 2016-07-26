@@ -1,3 +1,9 @@
+##Grundlegendes und Intsallation
+
+Die RWD-App wurde mithilfe von Angular 2 erstellt. Für die Installation von Angular und den dazu benötigten Konponenten kann [das Quickstarttutorial des Frameworks](https://angular.io/docs/ts/latest/quickstart.html) hinzugezogen werden.
+
+Innerhalb der Projektstruktur können mit `npm install` fehlende Abhängigkeiten installiert und mit `npm start` der Entwicklungsserver gestartet werden.
+
 ## QR-Scanner
 
 Für den QR-Scanner wurde eine bereits bestehende javascript-Biblithek verwendet, welche in Github unter folgendem Link zu finden ist: https://github.com/LazarSoft/jsqrcode .
@@ -33,7 +39,8 @@ Die Adresse des Backends, sowie das VoteToken werden aus dem JSON gelesen, welch
 
 ##Views
 
-Für jeden Grundlegende Funktion bzw. Fragetyp wird eine Komponente erstellt, womit sich 6 Komponenten ergeben:
+Für jeden Grundlegende Funktion bzw. Fragetyp wird eine Komponente erstellt, womit sich 7 Komponenten ergeben:
+* App (Root, bleibt dauerhaft aktiv)
 * Start-Screen (start)
 * Auswahl des Studiengangs (Choose-Course)
 * Multiple Choice Fragen (multiple-choice-question)
@@ -41,4 +48,8 @@ Für jeden Grundlegende Funktion bzw. Fragetyp wird eine Komponente erstellt, wo
 * Sender (sender)
 * Text-Fragen (text-question)
 
-Jede Komponente folgt dabei dem Component-View-Schema, das von Angular 2 empfohlen wird. Die View wird als HTML-Template in eine eigene Datei verlegt und in der Komponente angegeben.
+Jede Komponente folgt dabei dem [Component-Template-Schema](https://angular.io/docs/ts/latest/guide/architecture.html), das von Angular 2 empfohlen wird. Die View wird als HTML-Template in eine eigene Datei verlegt und in der Komponente angegeben.
+
+###Start-Screen
+
+Der Start-Screen dient lediglich der Darstellung des Templates. Im Template wird ein Button mit der Funktion `startApp()` verknüpft, der die Weiterleitung zum QR-Scanner anstößt.
