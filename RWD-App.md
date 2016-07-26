@@ -39,7 +39,7 @@ Die Adresse des Backends, sowie das VoteToken werden aus dem JSON gelesen, welch
 
 ##Views
 
-Für jeden Grundlegende Funktion bzw. Fragetyp wird eine Komponente erstellt, womit sich 7 Komponenten ergeben:
+Für jeden Grundlegende Funktion bzw. Fragetyp wird ein Modul erstellt, womit sich 7 Module ergeben:
 * App (Root, bleibt dauerhaft aktiv)
 * Start-Screen (start)
 * Auswahl des Studiengangs (Choose-Course)
@@ -48,7 +48,14 @@ Für jeden Grundlegende Funktion bzw. Fragetyp wird eine Komponente erstellt, wo
 * Sender (sender)
 * Text-Fragen (text-question)
 
-Jede Komponente folgt dabei dem [Component-Template-Schema](https://angular.io/docs/ts/latest/guide/architecture.html), das von Angular 2 empfohlen wird. Die View wird als HTML-Template in eine eigene Datei verlegt und in der Komponente angegeben.
+Jedes Modul folgt dabei dem [Component-Template-Schema](https://angular.io/docs/ts/latest/guide/architecture.html), das von Angular 2 empfohlen wird. Das Template wird als HTML-Template in eine eigene Datei verlegt und in der component.ts angegeben.
+
+####Einstellung von @Component und Aufbau der Komponente
+
+`@Component` ist Bestandteil jeder Komponente und enthält die Konfiguration für die korrekte Initiierung und Darstellung der Komponente. Folgende Tags werden belegt:
+* `selector`: Namensgebung des Templates. Die Komponente kann anschließend mithilfe des Selectors als Element in eine HTMl-Datei geladen werden (mehr dazu im Punkt Navigation), sofern sie nicht selbst aktiv ist.
+* `moduleID`: ID der Komponente. Wird lediglich benötigt um das Laden der Templatedatei aus dem Root-Ordner des Moduls zu gewährleisten.
+* `templateURL`: Name der Templatedatei. Alternativ kann in `template` direkt das HTML-Dokument eingetragen werden.
 
 ###Start-Screen
 
