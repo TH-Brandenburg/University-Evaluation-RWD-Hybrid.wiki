@@ -44,9 +44,9 @@ Für jeden Grundlegende Funktion bzw. Fragetyp wird ein Modul erstellt, womit si
 * Start-Screen (start)
 * Auswahl des Studiengangs (Choose-Course)
 * Multiple Choice Fragen (multiple-choice-question)
-* Navigation (navigation)
-* Sender (sender)
 * Text-Fragen (text-question)
+* Sender (sender)
+* Navigation (navigation)
 
 Jedes Modul folgt dabei dem [Component-Template-Schema](https://angular.io/docs/ts/latest/guide/architecture.html), das von Angular 2 empfohlen wird. Das Template wird als HTML-Template in eine eigene Datei verlegt und in der component.ts angegeben.
 
