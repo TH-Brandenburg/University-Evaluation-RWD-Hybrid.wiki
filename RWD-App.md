@@ -62,3 +62,11 @@ Die Komponentenklasse enthält alle Funktionen inkl. der importierten Lifecycle 
 ###Start-Screen
 
 Der Start-Screen dient lediglich der Darstellung des Templates. Im Template wird ein Button mit der Funktion `startApp()` verknüpft, der die Weiterleitung zum QR-Scanner anstößt.
+
+### Auswahl des Studienganges
+
+In dieser Komponente wird die Auswertung des QR-Scanners vorgenommen, der eine eigenständiges Modul ist, das nicht mit den andere Modulen zusammenarbeitet. Die vom Scanner ermittelten Daten werden im Zwischenspeicher des Browsers gelagert und bei der Initialisierung des Moduls herangezogen. Nach der Auswertung werden sie aus dem lokalen Speicher entfernt.
+
+Innerhalb des Templates wird mihilfe des Aufrufes von `checkIfChosen` geprüft ob bereits eine gewählte Klasse vorhanden ist und gleicht diese mit dem Wert ab, der an das Element gebunden ist. Gleichen sich diese, erhält das Element die Klasse `course-true` und wird bei erneutem Besuchen des Views eingefärbt.
+
+Jeder Button wird an die Funktion `onClick` gebunden, der den gebundenen Wert dem Antwortarray hinzufügt und je nach Wert `textQuestionsFirst` der Backend-Antwort entweder zu den Text- oder MC-Fragen weiterleitet.
